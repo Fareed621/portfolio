@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import Link from 'next/link';
+import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
+import Navbar from './components/Navbar/Navbar';
+import Footer from './components/Footer/Footer';
 import "./globals.css";
 
 const geistSans = Geist({
@@ -11,6 +12,12 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
@@ -24,17 +31,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">
-        <nav className="p-4 bg-gray-100 flex gap-4 text-black">
-          <Link href="/">Home</Link>
-          <Link href="/about">About</Link>
-        </nav>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col bg-black text-white selection:bg-white/20">
+        <Navbar />
 
         {/* The current page's content is injected here */}
-        <div className="flex-1">
+        <div className="flex-1 w-full max-w-5xl mx-auto flex flex-col items-center">
           {children}
         </div>
+
+        <Footer />
       </body>
     </html>
   );
